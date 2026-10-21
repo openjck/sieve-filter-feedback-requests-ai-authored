@@ -185,12 +185,24 @@ if header :contains "subject" [
 # is left out: marketing uses it for preference questions
 # ("How do you like your coffee?") that aren't feedback asks.
 # Mail from contacts is vetoed above, so a friend asking
-# "how did it go?" is not scored. +8
+# "how did it go?" is not scored.
+#
+# Post-purchase "expectations" questions ("Did <product> meet
+# your expectations?") belong here too: retailers put the
+# product name in the middle, so only the trailing phrase is
+# stable. "Exceed your expectations" is left out because
+# marketing copy uses it as a promise, not a question. +8
 if header :contains "subject" [
   "did you like",
   "did you enjoy",
   "what did you think",
-  "how did it go"
+  "how did it go",
+  "meet your expectations",
+  "met your expectations",
+  "meeting your expectations",
+  "live up to your expectations",
+  "lived up to your expectations",
+  "happy with your purchase"
 ] {
   set "tally" "${tally}xxxxxxxx";
 }
